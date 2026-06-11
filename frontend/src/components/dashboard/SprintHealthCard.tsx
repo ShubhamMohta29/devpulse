@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import type { SprintHealth } from '../../api/client';
-import { Target, Clock, AlertCircle } from 'lucide-react';
+import { Target, Clock, AlertCircle, MessageSquare } from 'lucide-react';
 
-const SprintHealthCard = () => {
+interface SprintHealthCardProps {
+  onNavigateToChat: (context: string) => void;
+}
+
+const SprintHealthCard = ({ onNavigateToChat }: SprintHealthCardProps) => {
   const [data, setData] = useState<SprintHealth | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,9 +48,20 @@ const SprintHealthCard = () => {
           </h3>
           <p className="card-subtitle">{data.sprint_name}</p>
         </div>
-        <span className={`badge ${data.is_on_track ? 'badge-good' : 'badge-warn'}`}>
-          {data.is_on_track ? 'ON TRACK' : 'AT RISK'}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <span className={`badge ${data.is_on_track ? 'badge-good' : 'badge-warn'}`}>
+            {data.is_on_track ? 'ON TRACK' : 'AT RISK'}
+          </span>
+          <button
+            className="btn-ask-agent"
+            onClick={() => onNavigateToChat(
+              `Sprint "${data.sprint_name}" is currently ${data.is_on_track ? 'on track' : 'at risk'}. It is ${Math.round(data.pct_complete)}% complete against an expected ${Math.round(data.expected_pct_complete)}%, with ${data.days_remaining} days remaining. ${data.points_completed} of ${data.total_points} story points are done and ${data.tickets_blocked} ticket(s) are blocked. Can you give me an analysis and any recommendations?`
+            )}
+          >
+            <MessageSquare size={12} />
+            Ask Agent
+          </button>
+        </div>
       </div>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>

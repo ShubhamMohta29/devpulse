@@ -464,6 +464,7 @@ body {
 .chat-form {
   display: flex;
   gap: 0.75rem;
+  align-items: flex-end;
 }
 
 .chat-input {
@@ -475,6 +476,11 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 0.95rem;
+  resize: none;
+  overflow-y: auto;
+  line-height: 1.5;
+  min-height: 44px;
+  max-height: 160px;
 }
 
 .chat-input:focus {
@@ -496,6 +502,65 @@ body {
   justify-content: center;
   gap: 0.5rem;
   transition: opacity 0.2s;
+}
+
+/* ================== NOTIFICATION ITEMS ================== */
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.notif-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-meta {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  margin-top: 0.2rem;
+}
+
+.btn-ask-agent {
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  letter-spacing: 0.3px;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-ask-agent:hover {
+  background: var(--color-accent);
+  color: white;
 }
 
 .btn-cyber:hover:not(:disabled) {

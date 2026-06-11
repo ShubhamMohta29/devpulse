@@ -11,7 +11,12 @@ interface Message {
   latency_ms?: number;
 }
 
-const Chat = () => {
+interface ChatProps {
+  initialContext?: string;
+  onContextConsumed?: () => void;
+}
+
+const Chat = ({ initialContext, onContextConsumed }: ChatProps) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'welcome',
@@ -23,9 +28,28 @@ const Chat = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | undefined>(undefined);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (initialContext) {
+      setInput(initialContext);
+      onContextConsumed?.();
+    }
+  }, [initialContext]);
+
+  useEffect(() => {
+    resizeTextarea();
+  }, [input]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const resizeTextarea = () => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
   };
 
   useEffect(() => {
@@ -140,12 +164,19 @@ const Chat = () => {
 
         <div className="chat-input-area">
           <form onSubmit={handleSubmit} className="chat-form">
-            <input
-              type="text"
+            <textarea
+              ref={textareaRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  handleSubmit(e as any);
+                }
+              }}
               placeholder="Ask about PRs, velocity, Jira tickets..."
               className="chat-input"
+              rows={1}
               disabled={isLoading}
             />
             <button

@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import type { OpenPR } from '../../api/client';
-import { GitPullRequest, Clock, User } from 'lucide-react';
+import { GitPullRequest, Clock, User, MessageSquare } from 'lucide-react';
 
-const OpenPRsCard = () => {
+interface OpenPRsCardProps {
+  onNavigateToChat: (context: string) => void;
+}
+
+const OpenPRsCard = ({ onNavigateToChat }: OpenPRsCardProps) => {
   const [prs, setPrs] = useState<OpenPR[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -78,6 +82,17 @@ const OpenPRsCard = () => {
                         Reviewer: <span style={{ color: 'var(--color-text)' }}>{pr.last_reviewer}</span>
                       </span>
                     )}
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.75rem' }}>
+                    <button
+                      className="btn-ask-agent"
+                      onClick={() => onNavigateToChat(
+                        `PR #${pr.pr_number} titled "${pr.title}" in repo ${pr.repo_name} was opened by ${pr.author_login} and has been open for ${pr.age_days} days. The review state is "${pr.last_review_state || 'pending'}"${pr.last_reviewer ? ` and the last reviewer was ${pr.last_reviewer}` : ''}. Why might this PR be stale and what should be done to move it forward?`
+                      )}
+                    >
+                      <MessageSquare size={12} />
+                      Ask Agent
+                    </button>
                   </div>
                 </div>
               </div>
