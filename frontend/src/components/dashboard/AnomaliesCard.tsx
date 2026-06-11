@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import type { Anomaly } from '../../api/client';
-import { Activity, AlertTriangle, Info, CheckCircle } from 'lucide-react';
+import { Activity, CheckCircle, MessageSquare } from 'lucide-react';
 
-const AnomaliesCard = () => {
+interface AnomaliesCardProps {
+  onNavigateToChat: (context: string) => void;
+}
+
+const sevColor = (s: string) =>
+  s === 'high' ? 'var(--status-danger)' : s === 'medium' ? 'var(--status-warn)' : 'var(--status-good)';
+
+const AnomaliesCard = ({ onNavigateToChat }: AnomaliesCardProps) => {
   const [anomalies, setAnomalies] = useState<Anomaly[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,50 +39,42 @@ const AnomaliesCard = () => {
           <Activity style={{ color: anomalies.length > 0 ? 'var(--status-warn)' : 'var(--color-accent)' }} size={24} />
           Threat Detection
         </h3>
-        <span className="badge badge-outline">
-          {anomalies.length} ALERTS
-        </span>
+        <span className="badge badge-outline">{anomalies.length} alerts</span>
       </div>
 
       <div style={{ flex: 1 }}>
         {anomalies.length === 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--color-muted)' }}>
             <CheckCircle size={48} style={{ marginBottom: '1rem', color: 'var(--status-good)', opacity: 0.8 }} />
-            <p style={{ fontSize: '1.1rem' }}>System Nominal</p>
+            <p style={{ fontSize: '1.1rem' }}>All clear</p>
             <p style={{ fontSize: '0.85rem' }}>No active anomalies detected.</p>
           </div>
         ) : (
           <div className="data-list">
-            {anomalies.map((anomaly) => {
-              const sevClass = anomaly.severity === 'high' ? 'danger' : anomaly.severity === 'medium' ? 'warn' : 'good';
-              return (
-                <div key={anomaly.anomaly_id} className={`list-item ${sevClass}`}>
-                  <div style={{ marginTop: '2px' }}>
-                    {anomaly.severity === 'high' ? <AlertTriangle size={20} style={{ color: 'var(--status-danger)' }} /> :
-                     anomaly.severity === 'medium' ? <AlertTriangle size={20} style={{ color: 'var(--status-warn)' }} /> :
-                     <Info size={20} style={{ color: 'var(--status-good)' }} />}
+            {anomalies.map((anomaly) => (
+              <div key={anomaly.anomaly_id} className="notification-item">
+                <span className="notif-dot" style={{ background: sevColor(anomaly.severity) }} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <span className="notif-title">
+                      {anomaly.metric_name.replace(/_/g, ' ')}
+                    </span>
+                    <button
+                      className="btn-ask-agent"
+                      onClick={() => onNavigateToChat(
+                        `The "${anomaly.metric_name.replace(/_/g, ' ')}" metric has flagged a ${anomaly.severity} severity anomaly. Its current value is ${anomaly.metric_value} against a baseline mean of ${anomaly.baseline_mean.toFixed(1)} with a z-score of ${anomaly.z_score.toFixed(2)}. Can you explain what this means and what action, if any, should be taken?`
+                      )}
+                    >
+                      <MessageSquare size={11} />
+                      Ask Agent
+                    </button>
                   </div>
-                  <div className="item-content">
-                    <div className="item-header">
-                      <h4 className="item-title">
-                        {anomaly.metric_name.replace(/_/g, ' ').toUpperCase()}
-                      </h4>
-                      <span className={`badge badge-${sevClass}`} style={{ fontSize: '0.65rem' }}>
-                        {anomaly.severity}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--color-muted)', marginBottom: '0.25rem' }}>
-                      Value: <strong style={{ color: 'var(--color-text)' }}>{anomaly.metric_value}</strong> 
-                      <span style={{ margin: '0 0.5rem', opacity: 0.5 }}>|</span>
-                      Base: {anomaly.baseline_mean.toFixed(1)}
-                    </div>
-                    <div className="item-mono" style={{ display: 'inline-block' }}>
-                      Z-SCORE: {anomaly.z_score.toFixed(2)}
-                    </div>
-                  </div>
+                  <p className="notif-meta">
+                    Value {anomaly.metric_value} · Baseline {anomaly.baseline_mean.toFixed(1)} · Z-score {anomaly.z_score.toFixed(2)}
+                  </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         )}
       </div>
