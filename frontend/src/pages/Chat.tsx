@@ -148,13 +148,13 @@ const Chat = () => {
               className="chat-input"
               disabled={isLoading}
             />
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={!input.trim() || isLoading}
               className="btn-cyber"
+              style={{ padding: '0 1.25rem' }}
             >
-              <Send size={20} />
-              EXECUTE
+              <Send size={16} />
             </button>
           </form>
         </div>

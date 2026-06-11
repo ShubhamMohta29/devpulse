@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   /* Core 5-Color Palette */
@@ -15,7 +15,7 @@
   
   --border-subtle: rgba(255, 255, 255, 0.08);
   
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Roboto', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   
   /* Layout */
@@ -27,6 +27,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-sans);
 }
 
 body {
@@ -204,11 +208,14 @@ body {
 /* ================== CARDS & PANELS ================== */
 .glass-card {
   background: var(--color-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top-color: rgba(0, 0, 0, 0.4);
+  border-left-color: rgba(0, 0, 0, 0.3);
   border-radius: 12px;
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .card-header {
@@ -222,15 +229,15 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--color-text);
 }
 
 .card-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--color-muted);
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 
 .badge {
@@ -479,7 +486,8 @@ body {
   background: var(--color-accent);
   border: none;
   color: white;
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 0.85rem;
   padding: 0 1.5rem;
   border-radius: 8px;
   cursor: pointer;

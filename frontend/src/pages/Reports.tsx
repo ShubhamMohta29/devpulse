@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api } from '../api/client';
-import { FileText, Play, CheckCircle } from 'lucide-react';
+import { Newspaper, TrendingUp, CalendarDays, Play, CheckCircle } from 'lucide-react';
 
 const Reports = () => {
   const [generating, setGenerating] = useState(false);
@@ -39,7 +39,7 @@ const Reports = () => {
           <div className="glass-card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(37, 99, 235, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-accent)' }}>
-                <FileText size={24} />
+                <Newspaper size={24} />
               </div>
               <div>
                 <h3 className="card-title">Daily Engineering Digest</h3>
@@ -68,11 +68,11 @@ const Reports = () => {
               </div>
             )}
 
-            <button 
+            <button
               onClick={handleGenerateDigest}
               disabled={generating}
               className="btn-cyber"
-              style={{ width: '100%', padding: '1rem', fontSize: '1.1rem' }}
+              style={{ width: '100%', padding: '1rem' }}
             >
               {generating ? (
                 <>
@@ -81,7 +81,7 @@ const Reports = () => {
                 </>
               ) : (
                 <>
-                  <Play size={20} />
+                  <Play size={16} />
                   RUN DIGEST JOB
                 </>
               )}
@@ -93,7 +93,7 @@ const Reports = () => {
           <div className="glass-card" style={{ height: '100%', display: 'flex', flexDirection: 'column', opacity: 0.6 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(37, 99, 235, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-accent)' }}>
-                <FileText size={24} />
+                <TrendingUp size={24} />
               </div>
               <div>
                 <h3 className="card-title">Weekly Trend Report</h3>
@@ -105,7 +105,7 @@ const Reports = () => {
               Weekly trend report generation covering a 7-day time window. Output includes: PR merge rate, review cycle time, ticket completion rate, and sprint velocity over time.
             </p>
 
-            <button disabled className="btn-cyber" style={{ width: '100%', padding: '1rem', fontSize: '1.1rem', background: 'transparent', border: '1px dashed var(--border-subtle)', color: 'var(--color-muted)' }}>
+            <button disabled className="btn-cyber" style={{ width: '100%', padding: '1rem', background: 'transparent', border: '1px dashed var(--border-subtle)', color: 'var(--color-muted)' }}>
               COMING SOON
             </button>
           </div>
@@ -115,7 +115,7 @@ const Reports = () => {
           <div className="glass-card" style={{ height: '100%', display: 'flex', flexDirection: 'column', opacity: 0.6 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(37, 99, 235, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-accent)' }}>
-                <FileText size={24} />
+                <CalendarDays size={24} />
               </div>
               <div>
                 <h3 className="card-title">Monthly Trend Report</h3>
@@ -127,7 +127,7 @@ const Reports = () => {
               Monthly trend report generation covering a 30-day time window. Output includes: PR merge rate, review cycle time, ticket completion rate, and sprint velocity over time.
             </p>
 
-            <button disabled className="btn-cyber" style={{ width: '100%', padding: '1rem', fontSize: '1.1rem', background: 'transparent', border: '1px dashed var(--border-subtle)', color: 'var(--color-muted)' }}>
+            <button disabled className="btn-cyber" style={{ width: '100%', padding: '1rem', background: 'transparent', border: '1px dashed var(--border-subtle)', color: 'var(--color-muted)' }}>
               COMING SOON
             </button>
           </div>
