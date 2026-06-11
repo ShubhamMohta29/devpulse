@@ -2,7 +2,7 @@
 .env
 *.json
 # Re-allow non-credential JSON files if needed (e.g. fixtures exported)
-# !some_safe_file.json
+# /!some_safe_file.json
 
 # ── Python ─────────────────────────────────────────────────────────────────
 __pycache__/
